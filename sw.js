@@ -2,7 +2,7 @@
    Escopo: somente os arquivos estaticos deste GitHub Pages.
    Nunca intercepta script.google.com e nunca apaga cache de outros projetos. */
 const PREFIXO = 'valora-360-hml-pwa-';
-const CACHE = PREFIXO + 'v1';
+const CACHE = PREFIXO + 'v3';
 const ESTATICOS = [
   './',
   './index.html',

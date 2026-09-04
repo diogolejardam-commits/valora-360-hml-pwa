@@ -1,8 +1,8 @@
 {
   "id": "/valora-360-hml-pwa/",
-  "name": "VALORA 360°",
-  "short_name": "VALORA",
-  "description": "VALORA 360° — Gestão inteligente para transformar resultados. Ambiente de homologação.",
+  "name": "VALORA 360º",
+  "short_name": "VALORA 360º",
+  "description": "VALORA 360º — Gestão inteligente para transformar resultados. Ambiente de homologação.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
