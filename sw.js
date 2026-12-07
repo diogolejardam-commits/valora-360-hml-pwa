@@ -2,14 +2,14 @@
    Escopo: somente os arquivos estaticos deste GitHub Pages.
    Nunca intercepta script.google.com e nunca apaga cache de outros projetos. */
 const PREFIXO = 'valora-360-hml-pwa-';
-const CACHE = PREFIXO + 'v3';
+const CACHE = PREFIXO + 'v4';
 const ESTATICOS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
-  './icons/icon-180.png',
+  './icons/icon-180.png?v=4',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'
@@ -37,13 +37,16 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(new URL('./', self.location).pathname)) return;
 
-  e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((resp) => {
-      if (resp && resp.ok && resp.type === 'basic') {
-        const copia = resp.clone();
-        caches.open(CACHE).then((c) => c.put(req, copia));
-      }
-      return resp;
-    }).catch(() => caches.match('./index.html')))
-  );
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(async () => {
+      const cache = await caches.open(CACHE);
+      return (await cache.match('./index.html')) || Response.error();
+    }));
+    return;
+  }
+
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    return (await cache.match(req)) || fetch(req);
+  })());
 });
