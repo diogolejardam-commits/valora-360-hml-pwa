@@ -38,6 +38,17 @@
   <p class="env">Ambiente de Homologação</p>
   <noscript class="env">O acesso ao sistema requer conexão com a internet.</noscript>
 </main>
-<script src="./app.js" defer></script>
+<script>
+    const installed = navigator.standalone === true ||
+      window.matchMedia('(display-mode: standalone)').matches;
+
+    if (installed && navigator.onLine !== false) {
+      const accessLink = document.querySelector('a.cta');
+      if (accessLink) {
+        window.location.replace(accessLink.href);
+      }
+    }
+  </script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
